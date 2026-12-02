@@ -482,3 +482,99 @@ function loadScenario() {
 
 // Run loadScenario() when the page loads so Citizen 1 appears immediately
 loadScenario();
+// FUNCTION:
+// Updates the Town Resilience Meter bar, number, and status badge (clamped between 0 and 100).
+function updateMeter() {
+  // Keep resilienceScore from going below 0 or above 100
+  if (resilienceScore > 100) {
+    resilienceScore = 100;
+  }
+  if (resilienceScore < 0) {
+    resilienceScore = 0;
+  }
+
+  // Update the score number and progress bar width
+  document.getElementById("scoreText").textContent = resilienceScore;
+  const meterFill = document.getElementById("meterFill");
+  meterFill.style.width = resilienceScore + "%";
+
+  // Update the Town Status label and bar color based on the score range
+  const statusText = document.getElementById("statusText");
+  if (resilienceScore >= 80) {
+    statusText.textContent = "Strong Town";
+    meterFill.style.backgroundColor = "#06d6a0";
+  } else if (resilienceScore >= 50) {
+    statusText.textContent = "Recovering Town";
+    meterFill.style.backgroundColor = "#ffd166";
+  } else if (resilienceScore >= 20) {
+    statusText.textContent = "Struggling Town";
+    meterFill.style.backgroundColor = "#f77f00";
+  } else {
+    statusText.textContent = "Crisis";
+    meterFill.style.backgroundColor = "#ef476f";
+  }
+}
+
+// FUNCTION:
+// Runs when the player clicks one of the 4 choice buttons.
+function handleChoice(choiceIndex) {
+  const current = scenarios[currentIndex];
+  const selectedChoice = current.choices[choiceIndex];
+  const points = selectedChoice.points;
+
+  // Add or subtract points from the resilience meter
+  resilienceScore += points;
+  updateMeter();
+
+  // Pick the funny reaction message and SVG mouth shape based on the points
+  const reactionText = document.getElementById("reactionText");
+  const citizenMouth = document.getElementById("citizenMouth");
+
+  if (points === 10) {
+    reactionText.textContent = "(+10) \"You’re the best mayor ever!\"";
+    citizenMouth.setAttribute("d", "M 40 34 Q 50 44 60 34"); // Big smile
+  } else if (points === 5) {
+    reactionText.textContent = "(+5) \"Thanks, mayor! That’s a start!\"";
+    citizenMouth.setAttribute("d", "M 42 35 Q 50 40 58 35"); // Small smile
+  } else if (points === -5) {
+    reactionText.textContent = "(-5) \"Umm… I don’t think that will work.\"";
+    citizenMouth.setAttribute("d", "M 42 38 Q 50 34 58 38"); // Sad frown
+  } else {
+    reactionText.textContent = "(-10) \"MAYOR! WHAT ARE YOU DOING?!\"";
+    citizenMouth.setAttribute("d", "M 40 40 Q 50 30 60 40"); // Angry frown
+  }
+
+  // Show the reaction box and disable the 4 buttons until Next Citizen is clicked
+  document.getElementById("reactionBox").classList.remove("hidden");
+  document.querySelectorAll(".choice-btn").forEach((btn) => {
+    btn.disabled = true;
+  });
+}
+
+// EVENT LISTENERS:
+// Connects each of the 4 choice buttons to handleChoice().
+document.querySelectorAll(".choice-btn").forEach((button) => {
+  button.addEventListener("click", () => {
+    const index = Number(button.getAttribute("data-index"));
+    handleChoice(index);
+  });
+});
+
+// EVENT LISTENER:
+// Advances to the next citizen when the Next Citizen button is clicked.
+document.getElementById("nextBtn").addEventListener("click", () => {
+  currentIndex++;
+
+  // Hide the reaction box and reset the citizen mouth for the next visitor
+  document.getElementById("reactionBox").classList.add("hidden");
+  document.getElementById("citizenMouth").setAttribute("d", "M 42 36 Q 50 32 58 36");
+
+  // Re-enable the 4 buttons and load the next scenario
+  document.querySelectorAll(".choice-btn").forEach((btn) => {
+    btn.disabled = false;
+  });
+
+  if (currentIndex < scenarios.length) {
+    loadScenario();
+  }
+});
