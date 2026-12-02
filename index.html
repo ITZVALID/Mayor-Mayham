@@ -18,6 +18,72 @@
 </head>
 
 <body>
-  <!-- Application features will be added here -->
+<!-- Notebook page container -->
+  <div class="notebook-page">
+
+    <!-- Game title and resilience meter header -->
+    <header class="game-header">
+      <h1>Mayor Mayhem</h1>
+
+      <!-- Town Resilience Meter box -->
+      <div class="meter-box">
+        <div class="meter-labels">
+          <span>Town Resilience: <strong id="scoreText">50</strong> / 100</span>
+          <span id="statusText" class="status-badge">Recovering Town</span>
+        </div>
+
+        <!-- Visual progress bar -->
+        <div class="meter-track">
+          <div id="meterFill" class="meter-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Mayor's Office scene -->
+    <main class="office-scene">
+      <p id="roundText" class="round-label">Citizen 1 of 50</p>
+
+      <!-- Citizen stick figure + speech bubble -->
+      <div class="visitor-area">
+        <!-- Simple SVG stick figure citizen -->
+        <svg id="citizenFigure" class="stick-figure" viewBox="0 0 100 140" aria-label="Stick figure citizen">
+          <!-- Head -->
+          <circle cx="50" cy="30" r="18" fill="#fff9c4" stroke="#111" stroke-width="3"/>
+          <!-- Eyes -->
+          <circle cx="44" cy="26" r="2.5" fill="#111"/>
+          <circle cx="56" cy="26" r="2.5" fill="#111"/>
+          <!-- Mouth (changes expression later with JS) -->
+          <path id="citizenMouth" d="M 42 36 Q 50 32 58 36" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Body -->
+          <line x1="50" y1="48" x2="50" y2="95" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+          <!-- Arms -->
+          <line x1="25" y1="68" x2="75" y2="68" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+          <!-- Legs -->
+          <line x1="50" y1="95" x2="32" y2="132" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+          <line x1="50" y1="95" x2="68" y2="132" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Citizen problem speech bubble -->
+        <div class="speech-bubble">
+          <p id="problemText">Loading citizen problem...</p>
+        </div>
+      </div>
+
+      <!-- Reaction box shown after mayor picks a decision -->
+      <div id="reactionBox" class="reaction-box hidden">
+        <p id="reactionText"></p>
+        <button id="nextBtn" class="next-btn">Next Citizen &rarr;</button>
+      </div>
+
+      <!-- Four pre-set dialogue choice buttons -->
+      <div id="choicesContainer" class="choices-grid">
+        <button class="choice-btn" data-index="0">Choice A</button>
+        <button class="choice-btn" data-index="1">Choice B</button>
+        <button class="choice-btn" data-index="2">Choice C</button>
+        <button class="choice-btn" data-index="3">Choice D</button>
+      </div>
+    </main>
+
+  </div>
 </body>
 </html>
