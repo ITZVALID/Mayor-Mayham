@@ -578,3 +578,81 @@ document.getElementById("nextBtn").addEventListener("click", () => {
     loadScenario();
   }
 });
+// FUNCTION:
+// Hides the question scene and shows the final Win/Lose summary screen.
+function showEndScreen(didLoseEarly) {
+  document.querySelector(".visitor-area").classList.add("hidden");
+  document.getElementById("reactionBox").classList.add("hidden");
+  document.getElementById("choicesContainer").classList.add("hidden");
+
+  const endScreen = document.getElementById("endScreen");
+  const endTitle = document.getElementById("endTitle");
+  const endMessage = document.getElementById("endMessage");
+
+  // Decide the final outcome message based on the rules
+  if (didLoseEarly || resilienceScore === 0) {
+    endTitle.textContent = "Town Crisis! You Lost!";
+    endMessage.textContent =
+      "Your Town Resilience Meter dropped to 0. The town could not recover!";
+  } else if (resilienceScore >= 80) {
+    endTitle.textContent = "You Won! Strong Town!";
+    endMessage.textContent =
+      "Amazing job, Mayor! You finished all 50 problems with " +
+      resilienceScore +
+      " resilience points!";
+  } else {
+    endTitle.textContent = "Term Complete!";
+    endMessage.textContent =
+      "You finished all 50 problems with " +
+      resilienceScore +
+      " points. Reach 80+ next time for a Strong Town victory!";
+  }
+
+  endScreen.classList.remove("hidden");
+}
+
+// EVENT LISTENER:
+// Checks for early loss (0 points) or advances to the next citizen.
+document.getElementById("nextBtn").addEventListener("click", () => {
+  // End immediately if the meter reached 0
+  if (resilienceScore === 0) {
+    showEndScreen(true);
+    return;
+  }
+
+  currentIndex++;
+
+  // Hide the reaction box and reset the citizen mouth for the next visitor
+  document.getElementById("reactionBox").classList.add("hidden");
+  document.getElementById("citizenMouth").setAttribute("d", "M 42 36 Q 50 32 58 36");
+
+  // Re-enable the 4 buttons and load the next scenario, or end after question 50
+  document.querySelectorAll(".choice-btn").forEach((btn) => {
+    btn.disabled = false;
+  });
+
+  if (currentIndex < scenarios.length) {
+    loadScenario();
+  } else {
+    showEndScreen(false);
+  }
+});
+
+// EVENT LISTENER:
+// Resets all game variables and UI elements when Play Again is clicked.
+document.getElementById("restartBtn").addEventListener("click", () => {
+  currentIndex = 0;
+  resilienceScore = 50;
+  updateMeter();
+
+  document.getElementById("endScreen").classList.add("hidden");
+  document.querySelector(".visitor-area").classList.remove("hidden");
+  document.getElementById("choicesContainer").classList.remove("hidden");
+  document.getElementById("citizenMouth").setAttribute("d", "M 42 36 Q 50 32 58 36");
+
+  document.querySelectorAll(".choice-btn").forEach((btn) => {
+    btn.disabled = false;
+  });
+
+  loadScenario();
+});

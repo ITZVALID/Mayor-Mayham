@@ -154,3 +154,17 @@ body {
   text-align: center;
   white-space: nowrap;
 }
+/* End-of-game summary card */
+.end-screen {
+  background: #ffffff;
+  border: 3px solid #111;
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 4px 4px 0px #111;
+}
+
+.end-screen h2 {
+  margin-top: 0;
+  font-size: 1.8rem;
+}
