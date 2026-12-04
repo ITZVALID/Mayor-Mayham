@@ -1,5 +1,5 @@
 // ARRAY OF OBJECTS:
-// Stores all 50 citizen scenarios, 4 answer choices, and their resilience point changes.
+// Stores all 50 regular citizen scenarios, 4 answer choices, and their resilience point changes.
 const scenarios = [
   // Round 1: Everyday town problems
   {
@@ -458,201 +458,175 @@ const scenarios = [
   }
 ];
 
+// ARRAY OF OBJECTS:
+// 10 Tricky Citizen scenarios (+15 for best response, -15 for wrong responses).
+const trickyScenarios = [
+  {
+    tricky: true,
+    title: "The Angry Business Owner",
+    problem: "Mayor! My business is losing money! I want you to give me ALL the town’s money or I’m leaving!",
+    choices: [
+      { text: "A. “I’ll give you all the town’s money!”", points: -15 },
+      { text: "B. “Let’s discuss a fair business support program.”", points: 15 },
+      { text: "C. “That’s not my problem!”", points: -15 },
+      { text: "D. “You should just close your business.”", points: -15 }
+    ]
+  },
+  {
+    tricky: true,
+    title: "The Impatient Citizen",
+    problem: "I reported a broken road yesterday! Why isn’t it fixed already?!",
+    choices: [
+      { text: "A. “Stop complaining!”", points: -15 },
+      { text: "B. “I’ll promise to fix it in one hour!”", points: -15 },
+      { text: "C. “I’ll explain the repair timeline and put safety measures in place.”", points: 15 },
+      { text: "D. “Just find another road.”", points: -15 }
+    ]
+  },
+  {
+    tricky: true,
+    title: "The Blaming Neighbor",
+    problem: "My house flooded because of the town! You need to pay for EVERYTHING!",
+    choices: [
+      { text: "A. “That’s not my responsibility.”", points: -15 },
+      { text: "B. “I’ll investigate what happened and help you find emergency assistance.”", points: 15 },
+      { text: "C. “I’ll pay for everything without asking questions.”", points: -15 },
+      { text: "D. “You should have bought a better house.”", points: -15 }
+    ]
+  },
+  {
+    tricky: true,
+    title: "The Rule Breaker",
+    problem: "I know the park is closed for repairs, but I want special permission to use it!",
+    choices: [
+      { text: "A. “Sure, go ahead!”", points: -15 },
+      { text: "B. “I’ll reopen it immediately.”", points: -15 },
+      { text: "C. “You can do whatever you want.”", points: -15 },
+      { text: "D. “The park isn’t safe right now, but I’ll help you find another place to play.”", points: 15 }
+    ]
+  },
+  {
+    tricky: true,
+    title: "The Greedy Citizen",
+    problem: "I want free groceries, free housing, AND free electricity! Everyone else can pay!",
+    choices: [
+      { text: "A. “I’ll give you everything!”", points: -15 },
+      { text: "B. “You don’t deserve any help!”", points: -15 },
+      { text: "C. “Let’s look at your needs and connect you with the support programs available.”", points: 15 },
+      { text: "D. “You should stop asking for things.”", points: -15 }
+    ]
+  },
+  {
+    tricky: true,
+    title: "The Rumor Spreader",
+    problem: "I heard the town’s water is poisoned! Everyone should panic!",
+    choices: [
+      { text: "A. “Everyone should stop drinking water immediately, forever!”", points: -15 },
+      { text: "B. “I’ll investigate the water and share verified information with everyone.”", points: 15 },
+      { text: "C. “That’s definitely not true!”", points: -15 },
+      { text: "D. “Let’s just ignore the rumors.”", points: -15 }
+    ]
+  },
+  {
+    tricky: true,
+    title: "The Threatening Citizen",
+    problem: "If you don’t fix my problem today, I’ll make sure everyone hates you!",
+    choices: [
+      { text: "A. “Don’t threaten me!”", points: -15 },
+      { text: "B. “Fine! I’ll give you whatever you want!”", points: -15 },
+      { text: "C. “I don’t care what you think!”", points: -15 },
+      { text: "D. “I’ll listen to your concerns and work through a fair solution.”", points: 15 }
+    ]
+  },
+  {
+    tricky: true,
+    title: "The Selfish Neighbor",
+    problem: "I don’t care if other neighborhoods are struggling. Fix MY neighborhood first!",
+    choices: [
+      { text: "A. “Your neighborhood gets everything!”", points: -15 },
+      { text: "B. “I’ll ignore your neighborhood!”", points: -15 },
+      { text: "C. “I’ll prioritize areas based on safety and need so everyone gets fair support.”", points: 15 },
+      { text: "D. “You can fix your neighborhood yourself.”", points: -15 }
+    ]
+  },
+  {
+    tricky: true,
+    title: "The Complainer",
+    problem: "Nothing you do is good enough! Our town is terrible, and you are a terrible mayor!",
+    choices: [
+      { text: "A. “You’re a terrible citizen!”", points: -15 },
+      { text: "B. “Tell me what needs improvement, and let’s work together on a solution.”", points: 15 },
+      { text: "C. “Then move away!”", points: -15 },
+      { text: "D. “Everything is perfect, so stop complaining!”", points: -15 }
+    ]
+  },
+  {
+    tricky: true,
+    title: "The Impossible Demander",
+    problem: "I want a brand-new hospital, school, and shopping mall built by tomorrow! If not, you’re useless!",
+    choices: [
+      { text: "A. “I’ll spend the entire town budget right now!”", points: -15 },
+      { text: "B. “That’s impossible, so forget it!”", points: -15 },
+      { text: "C. “I’ll promise to finish everything tomorrow!”", points: -15 },
+      { text: "D. “Let’s identify the town’s biggest needs and create a realistic plan with a budget and timeline.”", points: 15 }
+    ]
+  }
+];
+
 // VARIABLES:
-// Tracks which scenario the player is currently on and the starting resilience score.
+// Tracks the shuffled deck, current citizen index, and starting resilience score.
+let gameDeck = [];
 let currentIndex = 0;
 let resilienceScore = 50;
 
 // FUNCTION:
-// Displays the current citizen's problem and fills the 4 dialogue buttons.
+// Combines the 50 regular and 10 tricky scenarios and shuffles them randomly.
+function buildShuffledDeck() {
+  gameDeck = [...scenarios, ...trickyScenarios];
+  for (let i = gameDeck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [gameDeck[i], gameDeck[j]] = [gameDeck[j], gameDeck[i]];
+  }
+}
+
+// FUNCTION:
+// Gives each stick-figure visitor a random head color and optional hat, glasses, or spiky hair.
+function randomizeCitizenLook() {
+  const headColors = ["#fff9c4", "#ffd6a5", "#caffbf", "#bdb2ff", "#ffc6ff", "#a0c4ff"];
+  const randomColor = headColors[Math.floor(Math.random() * headColors.length)];
+  document.getElementById("citizenHead").setAttribute("fill", randomColor);
+
+  document.getElementById("accHat").classList.toggle("hidden", Math.random() > 0.35);
+  document.getElementById("accGlasses").classList.toggle("hidden", Math.random() > 0.4);
+  document.getElementById("accHair").classList.toggle("hidden", Math.random() > 0.45);
+}
+
+// FUNCTION:
+// Displays the current citizen's problem, random look, and 4 dialogue buttons.
 function loadScenario() {
-  const current = scenarios[currentIndex];
+  const current = gameDeck[currentIndex];
+  randomizeCitizenLook();
 
-  // Update the round counter and speech bubble text
   document.getElementById("roundText").textContent =
-    "Citizen " + (currentIndex + 1) + " of " + scenarios.length;
-  document.getElementById("problemText").textContent = current.problem;
+    "Citizen " + (currentIndex + 1) + " of " + gameDeck.length;
 
-  // Fill each of the 4 buttons with the scenario's dialogue choices
+  const problemBox = document.getElementById("problemText");
+  if (current.tricky) {
+    problemBox.innerHTML =
+      '<span class="tricky-badge">TRICKY CITIZEN: ' +
+      current.title +
+      "</span><br>" +
+      current.problem;
+  } else {
+    problemBox.textContent = current.problem;
+  }
+
   const buttons = document.querySelectorAll(".choice-btn");
   buttons.forEach((button, index) => {
     button.textContent = current.choices[index].text;
   });
 }
 
-// Run loadScenario() when the page loads so Citizen 1 appears immediately
+// Build the shuffled 60-citizen deck and load Citizen 1
+buildShuffledDeck();
 loadScenario();
-// FUNCTION:
-// Updates the Town Resilience Meter bar, number, and status badge (clamped between 0 and 100).
-function updateMeter() {
-  // Keep resilienceScore from going below 0 or above 100
-  if (resilienceScore > 100) {
-    resilienceScore = 100;
-  }
-  if (resilienceScore < 0) {
-    resilienceScore = 0;
-  }
-
-  // Update the score number and progress bar width
-  document.getElementById("scoreText").textContent = resilienceScore;
-  const meterFill = document.getElementById("meterFill");
-  meterFill.style.width = resilienceScore + "%";
-
-  // Update the Town Status label and bar color based on the score range
-  const statusText = document.getElementById("statusText");
-  if (resilienceScore >= 80) {
-    statusText.textContent = "Strong Town";
-    meterFill.style.backgroundColor = "#06d6a0";
-  } else if (resilienceScore >= 50) {
-    statusText.textContent = "Recovering Town";
-    meterFill.style.backgroundColor = "#ffd166";
-  } else if (resilienceScore >= 20) {
-    statusText.textContent = "Struggling Town";
-    meterFill.style.backgroundColor = "#f77f00";
-  } else {
-    statusText.textContent = "Crisis";
-    meterFill.style.backgroundColor = "#ef476f";
-  }
-}
-
-// FUNCTION:
-// Runs when the player clicks one of the 4 choice buttons.
-function handleChoice(choiceIndex) {
-  const current = scenarios[currentIndex];
-  const selectedChoice = current.choices[choiceIndex];
-  const points = selectedChoice.points;
-
-  // Add or subtract points from the resilience meter
-  resilienceScore += points;
-  updateMeter();
-
-  // Pick the funny reaction message and SVG mouth shape based on the points
-  const reactionText = document.getElementById("reactionText");
-  const citizenMouth = document.getElementById("citizenMouth");
-
-  if (points === 10) {
-    reactionText.textContent = "(+10) \"You’re the best mayor ever!\"";
-    citizenMouth.setAttribute("d", "M 40 34 Q 50 44 60 34"); // Big smile
-  } else if (points === 5) {
-    reactionText.textContent = "(+5) \"Thanks, mayor! That’s a start!\"";
-    citizenMouth.setAttribute("d", "M 42 35 Q 50 40 58 35"); // Small smile
-  } else if (points === -5) {
-    reactionText.textContent = "(-5) \"Umm… I don’t think that will work.\"";
-    citizenMouth.setAttribute("d", "M 42 38 Q 50 34 58 38"); // Sad frown
-  } else {
-    reactionText.textContent = "(-10) \"MAYOR! WHAT ARE YOU DOING?!\"";
-    citizenMouth.setAttribute("d", "M 40 40 Q 50 30 60 40"); // Angry frown
-  }
-
-  // Show the reaction box and disable the 4 buttons until Next Citizen is clicked
-  document.getElementById("reactionBox").classList.remove("hidden");
-  document.querySelectorAll(".choice-btn").forEach((btn) => {
-    btn.disabled = true;
-  });
-}
-
-// EVENT LISTENERS:
-// Connects each of the 4 choice buttons to handleChoice().
-document.querySelectorAll(".choice-btn").forEach((button) => {
-  button.addEventListener("click", () => {
-    const index = Number(button.getAttribute("data-index"));
-    handleChoice(index);
-  });
-});
-
-// EVENT LISTENER:
-// Advances to the next citizen when the Next Citizen button is clicked.
-document.getElementById("nextBtn").addEventListener("click", () => {
-  currentIndex++;
-
-  // Hide the reaction box and reset the citizen mouth for the next visitor
-  document.getElementById("reactionBox").classList.add("hidden");
-  document.getElementById("citizenMouth").setAttribute("d", "M 42 36 Q 50 32 58 36");
-
-  // Re-enable the 4 buttons and load the next scenario
-  document.querySelectorAll(".choice-btn").forEach((btn) => {
-    btn.disabled = false;
-  });
-
-  if (currentIndex < scenarios.length) {
-    loadScenario();
-  }
-});
-// FUNCTION:
-// Hides the question scene and shows the final Win/Lose summary screen.
-function showEndScreen(didLoseEarly) {
-  document.querySelector(".visitor-area").classList.add("hidden");
-  document.getElementById("reactionBox").classList.add("hidden");
-  document.getElementById("choicesContainer").classList.add("hidden");
-
-  const endScreen = document.getElementById("endScreen");
-  const endTitle = document.getElementById("endTitle");
-  const endMessage = document.getElementById("endMessage");
-
-  // Decide the final outcome message based on the rules
-  if (didLoseEarly || resilienceScore === 0) {
-    endTitle.textContent = "Town Crisis! You Lost!";
-    endMessage.textContent =
-      "Your Town Resilience Meter dropped to 0. The town could not recover!";
-  } else if (resilienceScore >= 80) {
-    endTitle.textContent = "You Won! Strong Town!";
-    endMessage.textContent =
-      "Amazing job, Mayor! You finished all 50 problems with " +
-      resilienceScore +
-      " resilience points!";
-  } else {
-    endTitle.textContent = "Term Complete!";
-    endMessage.textContent =
-      "You finished all 50 problems with " +
-      resilienceScore +
-      " points. Reach 80+ next time for a Strong Town victory!";
-  }
-
-  endScreen.classList.remove("hidden");
-}
-
-// EVENT LISTENER:
-// Checks for early loss (0 points) or advances to the next citizen.
-document.getElementById("nextBtn").addEventListener("click", () => {
-  // End immediately if the meter reached 0
-  if (resilienceScore === 0) {
-    showEndScreen(true);
-    return;
-  }
-
-  currentIndex++;
-
-  // Hide the reaction box and reset the citizen mouth for the next visitor
-  document.getElementById("reactionBox").classList.add("hidden");
-  document.getElementById("citizenMouth").setAttribute("d", "M 42 36 Q 50 32 58 36");
-
-  // Re-enable the 4 buttons and load the next scenario, or end after question 50
-  document.querySelectorAll(".choice-btn").forEach((btn) => {
-    btn.disabled = false;
-  });
-
-  if (currentIndex < scenarios.length) {
-    loadScenario();
-  } else {
-    showEndScreen(false);
-  }
-});
-
-// EVENT LISTENER:
-// Resets all game variables and UI elements when Play Again is clicked.
-document.getElementById("restartBtn").addEventListener("click", () => {
-  currentIndex = 0;
-  resilienceScore = 50;
-  updateMeter();
-
-  document.getElementById("endScreen").classList.add("hidden");
-  document.querySelector(".visitor-area").classList.remove("hidden");
-  document.getElementById("choicesContainer").classList.remove("hidden");
-  document.getElementById("citizenMouth").setAttribute("d", "M 42 36 Q 50 32 58 36");
-
-  document.querySelectorAll(".choice-btn").forEach((btn) => {
-    btn.disabled = false;
-  });
-
-  loadScenario();
-});

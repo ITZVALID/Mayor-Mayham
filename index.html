@@ -1,23 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <!-- Sets the character encoding -->
-  <meta charset="UTF-8">
-
-  <!-- Helps the page display correctly on different screen sizes -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- Sets the browser tab title -->
-  <title>Mayor Mayhem</title>
-
-  <!-- Connects the CSS file -->
-  <link rel="stylesheet" href="style.css">
-
-  <!-- Connects the JavaScript file -->
-  <script src="script.js" defer></script>
-</head>
-
-<body>
 <!-- Notebook page container -->
   <div class="notebook-page">
 
@@ -39,25 +19,33 @@
       </div>
     </header>
 
-    <!-- End-of-game summary screen (hidden until game ends) -->
-      <div id="endScreen" class="end-screen hidden">
-        <h2 id="endTitle">Game Over</h2>
-        <p id="endMessage">Final Town Resilience: 0</p>
-        <button id="restartBtn" class="next-btn">Play Again</button>
-      </div>
+    <!-- Main Mayor's Office scene -->
     <main class="office-scene">
-      <p id="roundText" class="round-label">Citizen 1 of 50</p>
+      <p id="roundText" class="round-label">Citizen 1 of 60</p>
 
       <!-- Citizen stick figure + speech bubble -->
       <div class="visitor-area">
-        <!-- Simple SVG stick figure citizen -->
+        <!-- Simple SVG stick figure citizen with swappable accessories -->
         <svg id="citizenFigure" class="stick-figure" viewBox="0 0 100 140" aria-label="Stick figure citizen">
+          <!-- Spiky hair accessory (hidden by default) -->
+          <polyline id="accHair" class="hidden" points="35,16 40,4 46,14 52,2 58,14 65,6 64,17" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
           <!-- Head -->
-          <circle cx="50" cy="30" r="18" fill="#fff9c4" stroke="#111" stroke-width="3"/>
+          <circle id="citizenHead" cx="50" cy="30" r="18" fill="#fff9c4" stroke="#111" stroke-width="3"/>
+          <!-- Top hat accessory (hidden by default) -->
+          <g id="accHat" class="hidden">
+            <line x1="28" y1="14" x2="72" y2="14" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+            <rect x="37" y="2" width="26" height="12" fill="#ff6b6b" stroke="#111" stroke-width="2.5"/>
+          </g>
           <!-- Eyes -->
           <circle cx="44" cy="26" r="2.5" fill="#111"/>
           <circle cx="56" cy="26" r="2.5" fill="#111"/>
-          <!-- Mouth (changes expression later with JS) -->
+          <!-- Glasses accessory (hidden by default) -->
+          <g id="accGlasses" class="hidden">
+            <rect x="38" y="21" width="10" height="9" fill="none" stroke="#111" stroke-width="2"/>
+            <rect x="52" y="21" width="10" height="9" fill="none" stroke="#111" stroke-width="2"/>
+            <line x1="48" y1="25" x2="52" y2="25" stroke="#111" stroke-width="2"/>
+          </g>
+          <!-- Mouth (changes expression based on decision) -->
           <path id="citizenMouth" d="M 42 36 Q 50 32 58 36" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
           <!-- Body -->
           <line x1="50" y1="48" x2="50" y2="95" stroke="#111" stroke-width="3" stroke-linecap="round"/>
@@ -87,8 +75,13 @@
         <button class="choice-btn" data-index="2">Choice C</button>
         <button class="choice-btn" data-index="3">Choice D</button>
       </div>
+
+      <!-- End-of-game summary screen (hidden until game ends) -->
+      <div id="endScreen" class="end-screen hidden">
+        <h2 id="endTitle">Game Over</h2>
+        <p id="endMessage">Final Town Resilience: 0</p>
+        <button id="restartBtn" class="next-btn">Play Again</button>
+      </div>
     </main>
 
   </div>
-</body>
-</html>
